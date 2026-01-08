@@ -1,6 +1,29 @@
 # Personal Knowledge Base
 
-An AI-powered personal knowledge base built with Next.js, PostgreSQL, and Claude. Save your notes, articles, and thoughts, then use AI to search, explore connections, and answer questions about your knowledge.
+An AI-powered personal knowledge base built with Next.js, PostgreSQL, and AI. Save your notes, articles, and thoughts, then use AI to search, explore connections, and answer questions about your knowledge.
+
+**💰 Run 100% FREE locally** with Docker + Ollama (no API costs!) or use cloud APIs for production.
+
+## Quick Start
+
+### Free Setup (Recommended for Learning)
+```bash
+# Install Ollama
+curl -fsSL https://ollama.com/install.sh | sh
+
+# Pull models
+ollama pull nomic-embed-text  # embeddings
+ollama pull llama3.2:3b       # chat
+
+# Start database
+docker-compose up -d
+
+# Setup and run
+cp .env.example .env.local
+npm install && npm run db:init && npm run dev
+```
+
+**See [FREE-SETUP-QUICKSTART.md](FREE-SETUP-QUICKSTART.md) for details**
 
 ## Features
 
@@ -13,11 +36,11 @@ An AI-powered personal knowledge base built with Next.js, PostgreSQL, and Claude
 ## Tech Stack
 
 - **Frontend**: Next.js 14+ (App Router), React, Tailwind CSS
-- **Database**: PostgreSQL with pgvector extension
+- **Database**: PostgreSQL with pgvector extension (Docker or Neon/Supabase)
 - **Vector Search**: pgvector for similarity search
-- **Embeddings**: OpenAI text-embedding-3-small
-- **LLM**: Claude Sonnet 4 (Anthropic)
-- **Deployment**: Vercel (frontend) + Neon/Supabase (database)
+- **Embeddings**: OpenAI text-embedding-3-small OR Ollama nomic-embed-text (local)
+- **LLM**: Claude Sonnet 4 (Anthropic) OR Ollama Llama 3.2 (local)
+- **Deployment**: Vercel (frontend) + your choice of database
 
 ## Setup Instructions
 

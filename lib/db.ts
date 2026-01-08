@@ -30,13 +30,21 @@ export async function initializeDatabase() {
     // Enable pgvector extension
     await query('CREATE EXTENSION IF NOT EXISTS vector');
 
+    // Determine vector dimension based on AI provider
+    // OpenAI text-embedding-3-small: 1536 dimensions
+    // Ollama nomic-embed-text: 768 dimensions
+    const useLocal = process.env.OPENAI_API_KEY === 'local';
+    const vectorDimension = useLocal ? 768 : 1536;
+
+    console.log(`Initializing database with ${vectorDimension}-dimension vectors (${useLocal ? 'Ollama' : 'OpenAI'})`);
+
     // Create notes table with vector embedding column
     await query(`
       CREATE TABLE IF NOT EXISTS notes (
         id SERIAL PRIMARY KEY,
         title TEXT NOT NULL,
         content TEXT NOT NULL,
-        embedding vector(1536),
+        embedding vector(${vectorDimension}),
         tags TEXT[] DEFAULT '{}',
         created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
